@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Gen Law Summit 2.0 | Register</title>
+
+    <style>
+        :root {
+            --primary: #4a148c;
+            --bg: #f4f4f9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .logo-box img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .flyer-placeholder {
+            max-width: 500px;
+            height: 500px;
+            margin: 20px auto;
+            background: url("flyer.webp") center/cover no-repeat;
+            border-radius: 12px;
+            border: 2px solid #999;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+        }
+
+        .logistics,
+        .container {
+            max-width: 500px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .1);
+        }
+
+        .logistics {
+            padding: 15px;
+        }
+
+        .logistics p {
+            margin: 8px 0;
+            font-weight: 600;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-box">
+            <img src="logo.webp" alt="LAWSSA Logo">
+            <h1>LAWSSA UNIBEN</h1>
+        </div>
+    </header>
+
+    <div class="flyer-placeholder"></div>
+
+    <div class="logistics">
+        <p>📅 Date: 22nd June, 2026</p>
+        <p>⏰ Time: 09:00 AM</p>
+        <p>📍 Venue: Akin Deko Auditorium, UNIBEN</p>
+    </div>
+
+    <div class="container">
+
+        <form id="registrationForm">
+
+            <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="facultySelect">Faculty *</label>
+
+                <select id="facultySelect" required>
+                    <option value="">Select your faculty</option>
+                    <option value="Law">Law</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Management Sciences">Management Sciences</option>
+                    <option value="Life Sciences">Life Sciences</option>
+                    <option value="Physical Sciences">Physical Sciences</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="otherFacultyDiv" style="display:none;">
+                <label for="otherFacultyInput">
+                    Please specify your faculty *
+                </label>
+
+                <input type="text" id="otherFacultyInput">
+            </div>
+
+            <div class="form-group">
+                <label for="level">Level / Class *</label>
+                <input type="text" id="level" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender *</label>
+
+                <select id="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="question">
+                    Do you have a question for the speaker?
+                </label>
+
+                <input type="text" id="question">
+            </div>
+
+            <button type="submit" id="submitBtn">
+                COMPLETE REGISTRATION
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+        const SCRIPT_URL =
+            "https://script.google.com/macros/s/AKfycbwiiJSARC2e3zxQdhg3a5goRPl8rgZckqqs94aN-AXEyNpeWdwYfSFF6FnPODRrJltXzQ/exec";
+
+        const form = document.getElementById("registrationForm");
+        const facultySelect = document.getElementById("facultySelect");
+        const otherFacultyDiv = document.getElementById("otherFacultyDiv");
+        const otherFacultyInput = document.getElementById("otherFacultyInput");
+        const submitBtn = document.getElementById("submitBtn");
+
+        facultySelect.addEventListener("change", () => {
+            const isOther = facultySelect.value === "Other";
+
+            otherFacultyDiv.style.display = isOther ? "block" : "none";
+
+            otherFacultyInput.required = isOther;
+
+            if (!isOther) {
+                otherFacultyInput.value = "";
+            }
+        });
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+
+            try {
+
+                const faculty =
+                    facultySelect.value === "Other"
+                        ? otherFacultyInput.value.trim()
+                        : facultySelect.value;
+
+                const formData = new FormData();
+
+                formData.append(
+                    "fullName",
+                    document.getElementById("fullName").value.trim()
+                );
+
+                formData.append(
+                    "phone",
+                    document.getElementById("phone").value.trim()
+                );
+
+                formData.append("faculty", faculty);
+
+                formData.append(
+                    "level",
+                    document.getElementById("level").value.trim()
+                );
+
+                formData.append(
+                    "gender",
+                    document.getElementById("gender").value
+                );
+
+                formData.append(
+                    "question",
+                    document.getElementById("question").value.trim()
+                );
+
+                const response = await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.status === "success") {
+
+                    alert("Registration successful.");
+
+                    form.reset();
+
+                    otherFacultyDiv.style.display = "none";
+
+                } else {
+
+                    alert(result.message || "Submission failed.");
+                }
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Could not submit form. Check the browser console.");
+
+            } finally {
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = "COMPLETE REGISTRATION";
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>
+```
